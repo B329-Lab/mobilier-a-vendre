@@ -13,7 +13,7 @@ ITEMS = [
  ('a31','Machine à coudre avec meuble',80000,'Meuble en bois avec pédalier',NOW,1,'la machine à coudre avec meuble',''),
  ('a32','Réfrigérateur NASCO',80000,'Marque d’usage visible sur la porte',NOW,2,'le réfrigérateur NASCO',''),
  ('a33','Vitrine 2 portes',75000,'Bois foncé · portes vitrées',NOW,1,'la vitrine 2 portes',''),
- ('a34','Table basse ovale en verre',7000,'Traces d’usage visibles sur le piètement',NOW,1,'la table basse ovale en verre',''),
+ ('a34','Table basse ovale en verre',25000,'Traces d’usage visibles sur le piètement',NOW,1,'la table basse ovale en verre',''),
  ('a35','Étagères',30000,'Deux étagères visibles sur la photo',NOW,1,'les étagères',''),
  ('a36','Valises porteuses Trunki',7000,'Deux valises visibles · prix par pièce',NOW,1,'la valise Trunki','l’unité'),
  ('a37','Étagère murale',7000,'Étagère murale en bois',NOW,1,'l’étagère murale',''),
@@ -21,10 +21,10 @@ ITEMS = [
  ('a39','Lecteur de glycémie OneTouch',15000,'Étui et accessoires visibles sur la photo',NOW,1,'le lecteur de glycémie OneTouch',''),
  ('a40','Lit avec structure en bambou',80000,'Literie visible sur la photo',NOW,1,'le lit avec structure en bambou',''),
  ('a41','Ensemble table et chaises en rotin',80000,'Table en verre · chaises tressées',NOW,1,'l’ensemble table et chaises en rotin',''),
- # Disponibles à partir du 15/12/2026
- ('a11','Lit superposé triple + 2 matelas',180000,'',DATE,2,'le lit superposé triple avec ses deux matelas',''),
- ('a15','Lit 3 places + matelas',80000,'193 × 180 cm',DATE,1,'le lit 3 places avec matelas',''),
- ('a25','Table à manger',100000,'180 × 80 cm',DATE,1,'la table à manger 180 × 80 cm',''),
+ # Tous les articles ci-dessous sont disponibles de suite
+ ('a11','Lit superposé triple + 2 matelas',180000,'',NOW,2,'le lit superposé triple avec ses deux matelas',''),
+ ('a15','Lit 3 places + matelas',80000,'193 × 180 cm',NOW,1,'le lit 3 places avec matelas',''),
+ ('a25','Table à manger',100000,'180 × 80 cm',NOW,1,'la table à manger 180 × 80 cm',''),
 ]
 WA = '33767857959'
 
@@ -132,7 +132,7 @@ desc = f'{len(avail)} articles disponibles pour cause de départ : lits, armoire
 page = f'''<!doctype html>
 <!--
   Version | Date       | Statut  | Rédigé par | Modifié par | Objet de la révision
-  v0.4    | 29/11/2026 | Ébauche | Codex      | Pons        | Mise à jour des articles disponibles et ajout des références A31 à A41
+  v0.5    | 29/11/2026 | Ébauche | Codex      | Pons        | Tous les articles disponibles de suite, A34 à 25 000 FCFA
 -->
 <html lang="fr">
 <head>
@@ -169,7 +169,7 @@ page = f'''<!doctype html>
     </div>
   </div></header>
   <main class="wrap">
-    <div class="section-head"><h2>Les articles disponibles</h2><span class="count">{len(avail)} articles · {n_now} de suite, {n_date} à partir du {DATE} · prix en FCFA</span></div>
+    <div class="section-head"><h2>Les articles disponibles</h2><span class="count">{len(avail)} articles · tous disponibles de suite · prix en FCFA</span></div>
     <section class="grid" aria-label="Articles disponibles">
 {''.join(card(i) for i in avail)}    </section>
 {SOLD_HTML}  </main>
