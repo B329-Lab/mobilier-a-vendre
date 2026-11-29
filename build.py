@@ -1,41 +1,30 @@
 # -*- coding: utf-8 -*-
 import html, urllib.parse
-OUT = 'C:/Users/dumes/Downloads/mobilier-a-vendre/index.html'
+OUT = 'index.html'
 BASE = 'https://b329-lab.github.io/mobilier-a-vendre/'
 
 NOW = 'now'; DATE = '15/12/2026'; SOLD = 'sold'
-# Source de référence : « à vendre.docx » du 17/11/2026 (vélo ramené à 200 000 le 18/11).
+# Mise à jour de la vitrine : 29/11/2026. Les références retirées pour vente ne figurent plus dans la liste.
 # (id, titre, prix, détail, dispo, nb photos, libellé pour le message WhatsApp, précision prix)
 ITEMS = [
  # Disponibles de suite
- ('a13','Lit bateau 1 place + matelas',100000,'',NOW,1,'le lit bateau 1 place avec matelas',''),
- ('a14','Lit princesse 1 place + matelas',100000,'',NOW,1,'le lit princesse 1 place avec matelas',''),
- ('a16','Canapé en bois sculpté',70000,'Vendu sans coussin',NOW,1,'le canapé en bois sculpté',''),
- ('a02','Coiffeuse vintage',45000,'125 × 48 cm',NOW,1,'la coiffeuse vintage',''),
- ('a03','Commode en bois massif',45000,'84 × 54 cm',NOW,1,'la commode en bois massif',''),
- ('a17','Miroir artisanal',15000,'',NOW,1,'le miroir artisanal',''),
- ('a18','Bureau + chaise',35000,'2 ensembles disponibles · 150 × 50 cm',NOW,2,'un bureau avec chaise','l’unité'),
- ('a19','Table console en bois massif',45000,'175 × 45 cm',NOW,1,'la table console en bois massif',''),
  ('a08','Meuble TV',40000,'235 × 55 cm',NOW,1,'le meuble TV',''),
- ('a21','Lampadaire artisanal en bambou',60000,'',NOW,1,'le lampadaire artisanal en bambou',''),
- ('a27','Chargeur universel',5000,'',NOW,1,'le chargeur universel',''),
- ('a28','Extracteur de jus SilverCrest',10000,'',NOW,1,'l’extracteur de jus SilverCrest',''),
  ('a29','Yaourtière 7 pots',10000,'',NOW,1,'la yaourtière 7 pots',''),
- ('a30','Vélo Fluide',200000,'',NOW,1,'le vélo Fluide',''),
- ('a31','Machine à coudre à pédale et électrique',130000,'',NOW,1,'la machine à coudre',''),
+ ('a31','Machine à coudre avec meuble',80000,'Meuble en bois avec pédalier',NOW,1,'la machine à coudre avec meuble',''),
+ ('a32','Réfrigérateur NASCO',80000,'Marque d’usage visible sur la porte',NOW,2,'le réfrigérateur NASCO',''),
+ ('a33','Vitrine 2 portes',75000,'Bois foncé · portes vitrées',NOW,1,'la vitrine 2 portes',''),
+ ('a34','Table basse ovale en verre',7000,'Traces d’usage visibles sur le piètement',NOW,1,'la table basse ovale en verre',''),
+ ('a35','Étagères',30000,'Deux étagères visibles sur la photo',NOW,1,'les étagères',''),
+ ('a36','Valises porteuses Trunki',7000,'Deux valises visibles · prix par pièce',NOW,1,'la valise Trunki','l’unité'),
+ ('a37','Étagère murale',7000,'Étagère murale en bois',NOW,1,'l’étagère murale',''),
+ ('a38','Fauteuil en rotin',40000,'Assise en rotin · pieds en métal',NOW,1,'le fauteuil en rotin',''),
+ ('a39','Lecteur de glycémie OneTouch',15000,'Étui et accessoires visibles sur la photo',NOW,1,'le lecteur de glycémie OneTouch',''),
+ ('a40','Lit avec structure en bambou',80000,'Literie visible sur la photo',NOW,1,'le lit avec structure en bambou',''),
+ ('a41','Ensemble table et chaises en rotin',80000,'Table en verre · chaises tressées',NOW,1,'l’ensemble table et chaises en rotin',''),
  # Disponibles à partir du 15/12/2026
  ('a11','Lit superposé triple + 2 matelas',180000,'',DATE,2,'le lit superposé triple avec ses deux matelas',''),
- ('a12','Lit 2 places + matelas',150000,'',DATE,1,'le lit 2 places avec matelas',''),
- ('a01','Lit Montessori + matelas',65000,'175 × 114 cm',DATE,1,'le lit Montessori avec matelas',''),
  ('a15','Lit 3 places + matelas',80000,'193 × 180 cm',DATE,1,'le lit 3 places avec matelas',''),
- ('a20','Table à manger + 6 chaises',130000,'180 × 90 cm',DATE,1,'la table à manger avec ses 6 chaises',''),
  ('a25','Table à manger',100000,'180 × 80 cm',DATE,1,'la table à manger 180 × 80 cm',''),
- ('a24','Canapé de jardin',120000,'',DATE,1,'le canapé de jardin',''),
- ('a22','Bureau + chaise',60000,'140 × 80 cm',DATE,1,'le bureau avec chaise',''),
- ('a23','Meuble de rangement',35000,'119 × 40 cm',DATE,1,'le meuble de rangement',''),
- ('a26','Meuble d’appoint',10000,'49 × 42 cm',DATE,1,'le meuble d’appoint',''),
- # Vendus : retirés de la page à la demande de Pons (18/11). Pour afficher un article vendu, le passer en SOLD ici.
- # Déjà vendus et retirés : A04 lampe en calebasse, A05 tables de chevet, A06 armoire 2 portes, A07 table console, A09 armoire, A10 étagères.
 ]
 WA = '33767857959'
 
@@ -143,7 +132,7 @@ desc = f'{len(avail)} articles disponibles pour cause de départ : lits, armoire
 page = f'''<!doctype html>
 <!--
   Version | Date       | Statut  | Rédigé par | Modifié par | Objet de la révision
-  v0.3    | 18/11/2026 | Ébauche | Claude     | Pons        | Retrait des articles vendus de la page, visuels de partage Facebook dans partage/
+  v0.4    | 29/11/2026 | Ébauche | Codex      | Pons        | Mise à jour des articles disponibles et ajout des références A31 à A41
 -->
 <html lang="fr">
 <head>
@@ -168,7 +157,7 @@ page = f'''<!doctype html>
 </head>
 <body>
   <header><div class="wrap">
-    <div class="eyebrow">Mobilier &amp; objets de maison · Lomé</div>
+    <div class="eyebrow">Mobilier &amp; objets de maison</div>
     <h1>De belles pièces<br>prêtes pour leur prochaine maison.</h1>
     <p class="intro">Mobilier et décoration à vendre pour cause de départ. La disponibilité de chaque article est indiquée sur sa fiche. Choisissez un article et contactez-nous directement sur WhatsApp pour le réserver.</p>
     <div class="contact"><div><span class="contact-label">Téléphone local</span><a href="tel:+22893826288">+228 93 82 62 88</a></div><div class="contact-note">Pour réserver, utilisez le bouton WhatsApp de l’article choisi.</div></div>
@@ -184,9 +173,12 @@ page = f'''<!doctype html>
     <section class="grid" aria-label="Articles disponibles">
 {''.join(card(i) for i in avail)}    </section>
 {SOLD_HTML}  </main>
-  <footer><div class="wrap">Mobilier à vendre, Lomé · Pour toute question, appelez le +228 93 82 62 88.<br>Mise à jour le 18/11/2026.</div></footer>
+  <footer><div class="wrap">Mobilier à vendre, Lomé · Pour toute question, appelez le +228 93 82 62 88.<br>Mise à jour le 29/11/2026.</div></footer>
 </body>
 </html>
 '''
 open(OUT, 'w', encoding='utf-8', newline='\n').write(page)
 print('written', len(page), 'bytes;', len(avail), 'disponibles,', len(sold), 'vendus')
+
+
+
